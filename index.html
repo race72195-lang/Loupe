@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loupe, a closer look at any CSV</title>
+<meta name="description" content="Drop in a CSV and see what is in it: types, gaps, duplicates, outliers and odd values. Runs in your browser, nothing is uploaded.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="start" class="start">
+  <div class="start-in">
+    <div class="brand">Loupe</div>
+    <h1>Look at a CSV before you trust it</h1>
+    <p class="lede">Drop a file in. You get the column types, gaps, duplicates, outliers and the oddities that break an analysis later. It all runs in this tab and nothing is uploaded.</p>
+    <label class="drop" id="drop" tabindex="0">
+      <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+      <span class="drop-t">Drop a CSV here</span>
+      <span class="drop-s">or <u>choose a file</u>, or paste with Ctrl+V</span>
+    </label>
+    <p class="start-foot"><button class="link" id="sample" type="button">Try a sample with planted problems</button><span class="muted">Comma, semicolon or tab separated, up to about 30 MB</span></p>
+    <p class="err" id="startErr" role="alert"></p>
+  </div>
+</div>
+<div id="app" class="shell" hidden>
+  <aside class="side">
+    <div class="brand">Loupe</div>
+    <div class="file"><div class="fn" id="fname"></div><div class="fm mono" id="fmeta"></div></div>
+    <nav class="cols" aria-label="Columns"><h2>Columns</h2><div id="collist"></div></nav>
+  </aside>
+  <main class="main">
+    <header class="head"><div><p class="eyebrow">Overview</p><h1 id="title">File</h1></div>
+      <div class="row"><button class="btn" id="copy" type="button">Copy summary</button><button class="btn" id="clean" type="button">Download cleaned CSV</button><button class="btn primary" id="again" type="button">Open another</button></div></header>
+    <section class="stats" id="stats"></section>
+    <section class="card" aria-labelledby="chk"><div class="card-h"><h2 id="chk">Things to check</h2><span class="muted" id="chkn"></span></div><ul id="issues" class="issues"></ul></section>
+    <section class="card" id="colcard" aria-labelledby="coltitle"></section>
+    <div class="cols2"><section class="card" aria-labelledby="cor"><h2 id="cor">Numbers that move together</h2><div id="corr"></div></section>
+    <section class="card" aria-labelledby="sc"><h2 id="sc">Scatter</h2><div id="scatter" class="plot"></div></section></div>
+    <section class="card" aria-labelledby="pv"><h2 id="pv">First rows</h2><div class="scroll" id="preview"></div></section>
+    <p class="muted foot" id="cleanNote"></p>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
